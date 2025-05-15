@@ -14,5 +14,5 @@
 .footer > span {
     font-size: 1.1rem; /* Tamanho da fonte */
     font-weight: 300; /* Peso da fonte leve */
-    color: aliceblue; /* Cor do texto */
+    color: rgb(0, 0, 0); /* Cor do texto */
 }
