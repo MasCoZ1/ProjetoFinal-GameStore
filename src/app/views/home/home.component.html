@@ -1,31 +1,39 @@
-<div class="card-container">
+<div class="dashboard">
+  <div class="cards">
+    <div class="info-card one">
+      <h2 class="card-title">Estoque:</h2>
+      <div class="card-content one-content">
+        <p id="estoque1">{{ estoque1 }}</p> <!-- Exibe valor dinâmico -->
+      </div>
+    </div>
+    
 
-  <div class="info-card red">
-    <h2 class="card-title small-title">Vendas:</h2>
-    <div class="card-content one-content">
-      <p>42</p>
+
+    <div class="info-card two">
+      <h2 class="card-title">Lucro:</h2>
+      <div class="card-content">
+        <p id="mobileVal">64%</p>
+      </div>
+    </div>
+
+    <div class="info-card three">
+      <h2 class="card-title">Gasto:</h2>
+      <div class="card-content">
+        <p id="tabletVal">36%</p>
+      </div>
     </div>
   </div>
 
-  <div class="info-card purple">
-    <h2 class="card-title title-red">Lucro:</h2>
-    <div class="card-content two-content">
-      <p>2900,00</p>
+   <div class="grafico-container">
+    <h3>Tipo de Dispositivo</h3>
+    <div class="chart-wrapper">
+      <canvas id="deviceChart"></canvas>
+      <div class="center-text" id="centerText">--%</div>
     </div>
+    <ul>
+      <li>Lucro <span id="lucroVal">--%</span></li>
+      <li>Gasto <span id="gastoVal">--%</span></li>
+    </ul>
   </div>
-
-  <div class="info-card blue">
-    <h2 class="card-title small-title">Estoque:</h2>
-    <div class="card-content medium-content">
-      <p>1000</p>
-    </div>
-  </div>
-
-  <div class="info-card green">
-    <h2 class="card-title small-title">Reviews:</h2>
-    <div class="card-content medium-content">
-      <p>99%</p>
-    </div>
-  </div>
-
 </div>
+

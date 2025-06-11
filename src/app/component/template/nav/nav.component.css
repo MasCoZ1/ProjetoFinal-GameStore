@@ -1,6 +1,6 @@
 /* Estilo da barra lateral */
 .sidenav {
-    background-color: #000000; /* Fundo azul escuro */
+    background-color: #222222; /* Fundo azul escuro */
     width: 200px; /* Largura fixa */
 }
 
@@ -9,16 +9,13 @@
     color: #fff; /* Texto branco */
 }
 
-/* Espaçamento entre ícones e texto nos links */
-.sidenav i {
-    padding-right: 10px;
-}
 
-/* Estilo do conteúdo principal */
-.content {
-    padding: 16px; /* Espaçamento interno */
-    background-color: #f7f1f1; /* Fundo branco */
-}
+
+    /* Estilo do conteúdo principal */
+    .content {
+        padding: 16px; /* Espaçamento interno */
+        background-color: #353535; /* Fundo branco */
+    }
 
 /* Cor padrão dos ícones */
 .material-icons {
@@ -26,7 +23,7 @@
 }
 /* Efeito de brilho ao passar o mouse */
 .sidenav a:hover {
-    background-color: #2f31a0; /* Leve alteração na cor de fundo */
+    background-color: #242425; /* Leve alteração na cor de fundo */
     font-size: 16px; /* Define o tamanho da fonte do texto do botão */
     border-radius: 5px; /* Define bordas arredondadas */
     margin: 5px 0; /* Margem entre os links */
@@ -38,4 +35,26 @@
 
 span{
     color: #ffffff;
+}
+
+.container {
+  height: 100vh;
+  background-color: #1e1e1e;
+}
+
+.content {
+  height: 100%;
+  padding: 20px;
+  background-color: #1e1e1e;
+  color: white;
+}
+
+.sidenav a{
+  color: white;
+  padding-right: 10px;
+
+}
+
+.nav-list a {
+  color: white;
 }
