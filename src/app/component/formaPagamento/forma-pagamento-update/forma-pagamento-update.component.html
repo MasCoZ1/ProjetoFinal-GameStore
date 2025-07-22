@@ -32,10 +32,9 @@
                     </mat-select>
                 </mat-form-field>
                 
-            <!--Numero de Parcelas-->
                 <mat-form-field>
                     <mat-label>Número de parcelas</mat-label>
-                    <mat-select name="fpgNumMaxParcelas" required [(ngModel)]="formaPagamento.fpgNumMaxParcelas" [disabled]="formaPagamento.fpgPermiteParcelamento === false || formaPagamento.fpgTipo != 'Credito'">
+                    <mat-select name="fpgNumeroMaxParcelas" required [(ngModel)]="formaPagamento.fpgNumeroMaxParcelas" [disabled]="formaPagamento.fpgPermiteParcelamento === false || formaPagamento.fpgTipo != 'Credito'">
                         <mat-option [value]="1">1 Parcelas</mat-option>
                         <mat-option [value]="2">2 Parcelas</mat-option>
                         <mat-option [value]="3">3 Parcelas</mat-option>

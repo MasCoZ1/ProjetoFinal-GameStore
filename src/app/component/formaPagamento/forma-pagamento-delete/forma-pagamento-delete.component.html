@@ -38,10 +38,10 @@
         <mat-form-field>
             <input 
                 matInput 
-                type="number" 
+                type="Number" 
                 placeholder="Número Máximo de Parcelas" 
-                [(ngModel)]="formaPagamento.fpgNumeroMaximoParcelas" 
-                name="fpgNumeroMaximoParcelas"
+                [(ngModel)]="formaPagamento.fpgNumeroMaxParcelas" 
+                name="fpgNumeroMaxParcelas"
                 min="1"
                 [disabled]="true">
         </mat-form-field>
@@ -50,7 +50,7 @@
         <mat-form-field>
             <input 
                 matInput 
-                type="number" 
+                type="Number" 
                 placeholder="Taxa Adicional (%)" 
                 [(ngModel)]="formaPagamento.fpgTaxaAdicional" 
                 name="fpgTaxaAdicional"

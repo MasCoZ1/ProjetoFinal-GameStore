@@ -109,6 +109,7 @@ component: FormaPagamentoCreateComponent
   path: "contato/update/:conId",
   component: ContatoUpdateComponent
 },
+
 ];
 
 @NgModule({
