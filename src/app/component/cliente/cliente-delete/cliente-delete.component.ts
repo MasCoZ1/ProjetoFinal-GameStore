@@ -1,40 +1,38 @@
-import { Component, OnInit } from '@angular/core';
-import { Cliente } from '../cliente.model';
-import { ClienteService } from '../cliente.service';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ClienteService } from '../cliente.service';
+import { Cliente } from '../cliente.model';
+
 
 @Component({
   selector: 'app-cliente-delete',
   templateUrl: './cliente-delete.component.html',
   styleUrls: ['./cliente-delete.component.css']
 })
-export class ClienteDeleteComponent implements OnInit {
+export class ClienteDeleteComponent {
+
   cliente!: Cliente;
 
   constructor(
-    private clienteService: ClienteService,
+    private ClienteService: ClienteService,
     private router: Router,
-    private route: ActivatedRoute
-  ) { }
+    private route: ActivatedRoute) { }
 
-  ngOnInit(): void {
-    
-  }
-
-  deleteCliente(): void {
-    if (this.cliente.cliId) {
-      this.clienteService.delete(this.cliente.cliId).subscribe(
-        () => {
-          this.router.navigate(['/clientes']);
-        },
-        error => {
-          console.error('Erro ao excluir cliente:', error);
-        }
-      );
+    ngOnInit(): void {
+      const cliId = this.route.snapshot.paramMap.get('cliId');
+      this.ClienteService.readById(cliId!).subscribe(cliente => {
+        this.cliente = cliente;
+      });
     }
-  }
 
-  cancel(): void {
-    this.router.navigate(['/clientes']);
-  }
+    deleteCliente(): void {
+      this.ClienteService.delete(this.cliente.cliId!).subscribe(() => {
+        this.ClienteService.showMessage('Cliente excluído com sucesso!');
+        this.router.navigate(['/cliente']);
+      });
+    }
+
+    cancel(): void {
+      this.router.navigate(['/cliente']);
+    }
 }

@@ -1,29 +1,73 @@
-<mat-card class="cliente-card">
-  <mat-card-title> Novo Cliente </mat-card-title>
-  <form>
-    <mat-form-field appearance="fill">
-      <mat-label>Nome</mat-label>
-      <input matInput placeholder="Nome" name="cliNome" [(ngModel)]="cliente.cliNome">
-    </mat-form-field>
+<div class="container">
+  <mat-card class="quadro">
+      <!-- conteudo-->
+      <mat-card class="form-card">
+          <mat-card-title>Novo Cliente</mat-card-title>
+      <div class="form-scroll">
+          <form class="form-layout">
 
-    <mat-form-field appearance="fill">
-      <mat-label>CPF</mat-label>
-      <input matInput placeholder="CPF" name="cliCpf" [(ngModel)]="cliente.cliCpf">
-    </mat-form-field>
+              <div class="form-section">
+              <!-- Coluna 1 -->
+               <h3>Cliente</h3>
+              <mat-form-field>
+                  <mat-label>Cliente</mat-label>
+                  <input matInput placeholder="Nome" name="cliNome" required [(ngModel)]="cliente.cliNome">
+              </mat-form-field>
+              <mat-form-field>
+                  <mat-label>Cpf</mat-label>
+                  <input matInput name="cliCpf" required [(ngModel)]="cliente.cliCpf">
+              </mat-form-field>
+              </div>
 
-    <mat-form-field appearance="fill">
-      <mat-label>Email</mat-label>
-      <input matInput placeholder="Email" name="cliEmail" [(ngModel)]="cliente.cliEmail">
-    </mat-form-field>
+              <div class="form-section">
+              <!-- Coluna 2 -->    
+               <h3>Endereço</h3>
+              <mat-form-field>
+                  <input matInput placeholder="Rua" name="endRua" required [(ngModel)]="cliente.endRua">
+              </mat-form-field>
+              <mat-form-field>
+                  <mat-label>Número</mat-label>
+                  <input matInput name="endNumero" required [(ngModel)]="cliente.endNumero">
+              </mat-form-field>
+              <mat-form-field>
+                  <mat-label>Cidade</mat-label>
+                  <input matInput placeholder="Cidade" name="endCidade" required [(ngModel)]="cliente.endCidade">
+              </mat-form-field>
+              <mat-form-field>
+                  <mat-label>CEP</mat-label>
+                  <input matInput name="endCep" required [(ngModel)]="cliente.endCep">
+              </mat-form-field>
+              <mat-form-field>
+                  <mat-label>Estado</mat-label>
+                  <input matInput name="endEstado" required [(ngModel)]="cliente.endEstado">
+              </mat-form-field>
+              </div>
 
-    <mat-form-field appearance="fill">
-      <mat-label>Telefone</mat-label>
-      <input matInput placeholder="Telefone" name="cliTelefone" [(ngModel)]="cliente.cliTelefone">
-    </mat-form-field>
+              <div class="form-section">
+              <!-- Coluna 3 -->    
+               <h3>Contato</h3>
+              <mat-form-field>
+                  <mat-label>Celular</mat-label>
+                  <input matInput name="conCelular" required [(ngModel)]="cliente.conCelular">
+              </mat-form-field>
+              <mat-form-field>
+                  <mat-label>Telefone</mat-label>
+                  <input matInput placeholder="Telefone Comercial" name="conTelefoneComercial" required [(ngModel)]="cliente.conTelefoneComercial">
+              </mat-form-field>
+              <mat-form-field>
+                  <mat-label>Email</mat-label>
+                  <input matInput placeholder="Email Comercial" name="conEmail" required [(ngModel)]="cliente.conEmail">
+              </mat-form-field>
+              </div>
 
-    <div class="botoes">
-      <button mat-raised-button color="primary" (click)="createCliente()">Salvar</button>
-      <button mat-raised-button color="warn" (click)="cancel()">Cancelar</button>
-    </div>
-  </form>
-</mat-card>
+              
+
+          </form>
+      </div>
+      <div class="finish">
+          <button (click)="cancel()"  class="cancel">CANCELAR</button>
+          <button (click)="createCliente()" class="save">CRIAR</button>
+        </div>
+      </mat-card>
+  </mat-card>
+</div>

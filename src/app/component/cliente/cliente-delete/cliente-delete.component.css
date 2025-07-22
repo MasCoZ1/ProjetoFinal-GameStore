@@ -1,58 +1,110 @@
-form{
+form {
     display: flex;
-    flex-direction: column;
+    flex-direction: row; /* De coluna para linha */
+    justify-content: space-between;
+    gap: 20px;
+    height: 100%;
+    overflow-y: auto;
 }
 
-/* Estiliza o botão com margens específicas */
-button {
-    margin: 20px 15px 0px 0px; /* Define as margens: superior, direita, inferior e esquerda */
-    height: 40px; /* Define a altura do botão */
-    background-color: #13286e; /* Define a cor de fundo do botão */
-    color: white; /* Define a cor do texto do botão */
-    border-radius: 5px; /* Define bordas arredondadas */
-    cursor: pointer; /* Muda o cursor para indicar que o botão é clicável */
-    font-size: 16px; /* Define o tamanho da fonte do texto do botão */
-    font-weight: bold; /* Define o peso da fonte como negrito */
-    transition: all 0.3s ease; /* Suaviza as mudanças de estilo */
+.container{
+    display: flex;
 }
 
-/* Efeito neon ao passar o mouse */
-button:hover {
-    background-color: #3b5998; /* Leve alteração na cor de fundo */
+.quadro {
+    width: 100%;
+    height: 84.5dvh;
+    background-color: var(--brand-primary);
+    border-radius: 15px;
+    margin-top: 6px;
+    margin-left: 6px;
+    margin-right: 5px;
+    text-align: center;
+    
 }
 
-/* Animação ao clicar */
-button:active {
-    transform: scale(0.95); /* Reduz ligeiramente o tamanho do botão */
-}
+.form-card {
+    margin: 30px;
+    width: 70%;
+    height: 100%;
+    align-self: center;
+    background-color: var(--background-base);
+    border-radius: 15px;
+    padding: 20px;
 
-button.mat-raised-button {
-    background-color: #3f51b5; /* Cor de fundo do botão */
-    color: white; /* Cor do texto do botão */
-    transition: background-color 0.3s; /* Transição suave para a cor de fundo */
-}
-
-button.mat-raised-button:hover {
-    background-color: #303f9f; /* Cor de fundo do botão ao passar o mouse */
-}
-
-mat-card {
-    max-width: 600px; /* Limita a largura do cartão */
-    margin: 20px auto; /* Centraliza o cartão na página */
-    padding: 20px; /* Adiciona um pouco de espaço interno */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra suave ao redor do cartão */
-    border-radius: 8px; /* Bordas arredondadas */
-    background-color: #ffffff; /* Cor de fundo do cartão */
-}
-
-mat-card-title {
-    font-size: 24px; /* Tamanho da fonte do título */
-    margin-bottom: 20px; /* Espaço abaixo do título */
-    color: #3f51b5; /* Cor do título */
-    text-align: center; /* Centraliza o título */
 }
 
 mat-form-field {
-    width: 100%; /* Faz os campos de formulário ocuparem toda a largura */
-    margin-bottom: 20px; /* Espaço abaixo de cada campo */
+    width: 100%;
+    margin-bottom: 10px;
 }
+
+.form-scroll {
+    max-height: 650px; /* ou o valor que funcionar melhor para você */
+    overflow-y: auto;
+    padding-right: 10px; /* espaço para a barra de rolagem */
+    padding-top: 30px;
+}
+
+.finish {
+    align-content: end;
+    width: 100%;
+    height: 70px;
+    align-content: center;
+}
+
+
+.cancel {
+    margin: 5px;
+    width: 15%;
+    height: 70px;
+    border-radius: 15px;
+    font-weight: 600; 
+    letter-spacing: 0.5px; 
+    background-color: var(--status-error);
+    margin-left: 15px;
+}
+
+.save {
+    margin: 5px;
+    width: 15%;
+    height: 70px;
+    border-radius: 15px;
+    font-weight: 600; 
+    letter-spacing: 0.5px; 
+    background-color: var(--status-success);
+
+}
+
+.save:hover {
+    background-color: var(--status-success-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+    cursor: pointer;
+}
+
+.cancel:hover {
+    background-color: var(--status-error-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+    cursor: pointer;
+}
+
+mat-card-title {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.form-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 10px;
+    border-left: 2px solid var(--brand-primary);
+}
+
+.form-section:first-child {
+    border-left: none;
+}
+

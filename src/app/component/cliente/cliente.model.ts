@@ -1,13 +1,15 @@
-// Define uma interface chamada Cliente
 export interface Cliente {
-    // Propriedade opcional para o ID do cliente (número)
-    cliId?: number; 
-    // Propriedade obrigatória para o nome do cliente (string)
-    cliNome: string; 
-    // Propriedade obrigatória para o CPF do cliente (string)
-    cliCpf: string; 
-    // Propriedade obrigatória para o e-mail do cliente (string)
-    cliEmail: string; 
-    // Propriedade obrigatória para o telefone do cliente (string)
-    cliTelefone: string; 
-}
+   cliId?: number; // opcional, pois pode ser null ao cadastrar
+   cliCpf: string;
+   cliNome: string;
+ 
+   endRua: string;
+   endNumero: string;
+   endCidade: string;
+   endCep: string;
+   endEstado: string;
+ 
+   conCelular: string;
+   conTelefoneComercial: string;
+   conEmail: string;
+ }
