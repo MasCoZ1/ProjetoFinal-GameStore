@@ -1,60 +1,90 @@
-/* Estilo da barra lateral */
+/* Sidebar compacta por padrão */
 .sidenav {
-    background-color: #222222; /* Fundo azul escuro */
-    width: 200px; /* Largura fixa */
+  position: fixed !important;
+  top: 64px;
+  left: 0;
+  height: calc(100vh - 64px);
+  width: 60px;
+  background-color: #222222;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  transition: width 0.3s ease;
+  overflow-x: hidden;
+  /* Remova o border-top-right-radius */
+border-bottom-right-radius: 0;
 }
 
-/* Estilo dos links na barra lateral */
-.sidenav a{
-    color: #fff; /* Texto branco */
+/* Expande ao passar o mouse */
+.sidenav:hover {
+  width: 200px;
 }
 
-
-
-    /* Estilo do conteúdo principal */
-    .content {
-        padding: 16px; /* Espaçamento interno */
-        background-color: #353535; /* Fundo branco */
-    }
-
-/* Cor padrão dos ícones */
-.material-icons {
-    color: #ffffff; /* Preto */
-}
-/* Efeito de brilho ao passar o mouse */
-.sidenav a:hover {
-    background-color: #242425; /* Leve alteração na cor de fundo */
-    font-size: 16px; /* Define o tamanho da fonte do texto do botão */
-    border-radius: 5px; /* Define bordas arredondadas */
-    margin: 5px 0; /* Margem entre os links */
-    padding: 10px; /* Espaçamento interno */    
-    height: 40px; /* Define a altura do botão */
-    width: 100%; /* Largura total */
-    transition: all 0.3s ease; /* Suaviza as mudanças de estilo */
-}
-
-span{
-    color: #ffffff;
-}
-
-.container {
-  height: 100vh;
-  background-color: #1e1e1e;
-}
-
-.content {
-  height: 100%;
-  padding: 20px;
-  background-color: #1e1e1e;
-  color: white;
-}
-
-.sidenav a{
-  color: white;
-  padding-right: 10px;
-
-}
-
+/* Lista de navegação */
 .nav-list a {
-  color: white;
+  color: #fff;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+  margin-bottom: 8px;
+  white-space: nowrap;
 }
+
+/* Ícones */
+.material-icons {
+  margin-right: 0;
+  font-size: 22px;
+  color: #b0b3b8;
+  transition: color 0.2s, margin 0.3s;
+}
+
+/* Esconde o texto quando compacta */
+.sidenav .nav-list span {
+  color: #fff !important;
+  transition: color 0.2s;
+  
+}
+
+
+/* Exibe o texto e afasta ícone quando expandida */
+.sidenav:hover .material-icons {
+  margin-right: 12px;
+
+}
+
+/* Hover e ativo */
+.nav-list a:hover,
+.nav-list a.active {
+  background: #3f51b5;
+  color: #fff;
+}
+.nav-list a:hover .material-icons,
+.nav-list a.active .material-icons {
+  color: #fff;
+}
+
+/* Conteúdo principal */
+mat-sidenav-content {
+  height: calc(100vh - 60px); /* se 64px for a altura da topbar */
+  padding: 24px;
+  background-color: #1e1e1e;
+  
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #1e1e1e;
+  overflow-x: hidden;
+}
+
+
+
+
+
+
+

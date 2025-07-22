@@ -1,23 +1,75 @@
-<mat-card>
-    <mat-card-title>Excluir Fornecedor</mat-card-title>
-    <form>
-        <mat-form-field>
-            <input matInput placeholder="Nome fantasia" [value]="fornecedor.forNomeFantasia" name="forNomeFantasia" disabled>
-        </mat-form-field>
-        <mat-form-field>
-            <input matInput placeholder="CNPJ" [value]="fornecedor.forCnpj" name="forCnpj" disabled>
-        </mat-form-field>
-        <mat-form-field>
-            <input matInput placeholder="Razão social" [value]="fornecedor.forRazaoSocial" name="forRazaoSocial" disabled>
-        </mat-form-field>
-    </form>
+<div class="container">
+        <mat-card class="quadro">
+            <!-- conteudo-->
+            <mat-card class="form-card">
+                <mat-card-title>Excluir Fornecedor</mat-card-title>
+            <div class="form-scroll">
+                <form class="form-layout">
 
-    <button mat-raised-button (click)="deleteFornecedor()" color="warn">
-        Excluir
-    </button>
-   
-    <button mat-raised-button (click)="cancel()">
-        Cancelar
-    </button>
+                    <div class="form-section">
+                    <!-- Coluna 1 -->
+                     <h3>Fornecedor</h3>
+                    <mat-form-field>
+                        <mat-label>Fornecedor</mat-label>
+                        <input matInput placeholder="Nome" name="forNomeFantasia" disabled  [value]="fornecedor.forNomeFantasia">
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Cnpj</mat-label>
+                        <input matInput name="forCnpj" disabled  [value]="fornecedor.forCnpj" >
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Razão Social</mat-label>
+                        <input matInput name="forRazaoSocial" disabled  [value]="fornecedor.forRazaoSocial" >
+                    </mat-form-field>
+                    </div>
 
-</mat-card>
+                    <div class="form-section">
+                    <!-- Coluna 2 -->    
+                     <h3>Endereço</h3>
+                    <mat-form-field>
+                        <input matInput placeholder="Rua" name="endRua" disabled  [value]="fornecedor.endRua" >
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Número</mat-label>
+                        <input matInput name="endNumero" disabled  [value]="fornecedor.endNumero" >
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Cidade</mat-label>
+                        <input matInput placeholder="Cidade" name="endCidade" disabled  [value]="fornecedor.endCidade" >
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>CEP</mat-label>
+                        <input matInput name="endCep" disabled  [value]="fornecedor.endCep" >
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Estado</mat-label>
+                        <input matInput name="endEstado" disabled  [value]="fornecedor.endEstado" >
+                    </mat-form-field>
+                    </div>
+
+                    <div class="form-section">
+                    <!-- Coluna 3 -->    
+                     <h3>Contato</h3>
+                    <mat-form-field>
+                        <mat-label>Celular</mat-label>
+                        <input matInput name="conCelular" disabled  [value]="fornecedor.conCelular" >
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Telefone</mat-label>
+                        <input matInput placeholder="Telefone Comercial" name="conTelefoneComercial" disabled  [value]="fornecedor.conTelefoneComercial" >
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Email</mat-label>
+                        <input matInput placeholder="Email Comercial" name="conEmail" disabled  [value]="fornecedor.conEmail" >
+                    </mat-form-field>
+                    </div>
+
+                </form>
+            </div>
+            <div class="finish">
+                <button (click)="cancel()"  class="cancel">CANCELAR</button>
+                <button (click)="deleteFornecedor()" class="save">EXCLUIR</button>
+                </div>
+            </mat-card>
+        </mat-card>
+</div>

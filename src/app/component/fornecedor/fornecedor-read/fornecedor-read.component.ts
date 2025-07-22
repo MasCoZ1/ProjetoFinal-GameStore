@@ -1,24 +1,24 @@
-import { Component, OnInit } from '@angular/core';
-import { Fornecedor } from '../fornecedor.model';
+import { Component, Input } from '@angular/core';
 import { FornecedorService } from '../fornecedor.service';
+import { Fornecedor } from '../fornecedor.model';
 
 @Component({
-  selector: 'app-fornecedor-read', // Define o seletor do componente
-  templateUrl: './fornecedor-read.component.html', // Caminho para o template HTML
-  styleUrls: ['./fornecedor-read.component.css'] // Caminho para o arquivo de estilos CSS
+  selector: 'app-fornecedor-read',
+  templateUrl: './fornecedor-read.component.html',
+  styleUrls: ['./fornecedor-read.component.css']
 })
-export class FornecedorReadComponent implements OnInit {
-  fornecedor!: Fornecedor[]; // Lista de fornecedores
-  displayedColumns = ['forId', 'forNomeFantasia', 'forCnpj', 'forRazaoSocial', 'action']; // Colunas exibidas na tabela
+export class FornecedorReadComponent {
 
-  // Injeta o serviço FornecedorService no construtor
-  constructor(private fornecedorService: FornecedorService) {}
+  @Input() fornecedor: Fornecedor[] = [];
+  displayedColumns = ['forId', 'forNomeFantasia', 'forCnpj', 'conEmail', 'conTelefoneComercial', 'endCidade', 'endEstado', 'actions'];
 
-  // Método executado ao inicializar o componente
+  constructor(private fornecedorService: FornecedorService) { }
+  
   ngOnInit(): void {
     this.fornecedorService.read().subscribe(fornecedor => {
-      this.fornecedor = fornecedor; // Atribui os dados recebidos à lista de fornecedores
-      console.log(fornecedor); // Exibe os dados no console para depuração
+      this.fornecedor = fornecedor;
+      console.log(fornecedor);
     });
   }
+
 }

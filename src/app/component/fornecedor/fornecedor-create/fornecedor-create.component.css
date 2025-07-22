@@ -1,65 +1,126 @@
-/* Estiliza o formulário para usar um layout flexível em coluna */
-form {
-    display: flex; 
-    flex-direction: column; 
+body {
+  background: #18191a;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
 }
 
-/* Estiliza o botão com margens específicas */
-button {
-    margin: 20px 15px 0px 0px; /* Define as margens: superior, direita, inferior e esquerda */
-    height: 40px; /* Define a altura do botão */
-    background-color: #13286e; /* Define a cor de fundo do botão */
-    color: white; /* Define a cor do texto do botão */
-    border-radius: 5px; /* Define bordas arredondadas */
-    cursor: pointer; /* Muda o cursor para indicar que o botão é clicável */
-    font-size: 16px; /* Define o tamanho da fonte do texto do botão */
-    font-weight: bold; /* Define o peso da fonte como negrito */
-    transition: all 0.3s ease; /* Suaviza as mudanças de estilo */
+.container {
+  max-width: 900px;
+  margin: 45px auto;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
 }
 
-/* Efeito neon ao passar o mouse */
-button:hover {
-    background-color: #3b5998; /* Leve alteração na cor de fundo */
+.quadro {
+  width: 100%;
+  background: #272a2c;
+  border-radius: 25px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  padding: 30px 20px;
+  display: flex;
+  justify-content: center;
+  height: 85vh;
 }
 
-/* Animação ao clicar */
-button:active {
-    transform: scale(0.95); /* Reduz ligeiramente o tamanho do botão */
-}
-
-
-mat-card {
-    max-width: 600px; /* Limita a largura do cartão */
-    margin: 20px auto; /* Centraliza o cartão na página */
-    padding: 20px; /* Adiciona um pouco de espaço interno */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra suave ao redor do cartão */
-    border-radius: 8px; /* Bordas arredondadas */
-    background-color: #ffffff; /* Cor de fundo do cartão */
+.form-card {
+  width: 100%;
+  max-width: 860px;
+  background: #18191a;
+  border-radius: 15px;
+  padding: 30px 25px;
+  display: flex;
+  flex-direction: column;
 }
 
 mat-card-title {
-    font-size: 24px; /* Tamanho da fonte do título */
-    margin-bottom: 20px; /* Espaço abaixo do título */
-    color: #3f51b5; /* Cor do título */
-    text-align: center; /* Centraliza o título */
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.form-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 25px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0 10px;
+  border-left: 2px solid #3f51b5; /* cor primária */
+}
+
+.form-section:first-child {
+  border-left: none;
 }
 
 mat-form-field {
-    width: 100%; /* Faz os campos de formulário ocuparem toda a largura */
-    margin-bottom: 20px; /* Espaço abaixo de cada campo */
+  width: 100%;
+  margin-bottom: 15px;
 }
 
-button {
-    width: 100%; /* Faz os botões ocuparem toda a largura */
-    margin-top: 10px; /* Espaço acima de cada botão */
+.mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: #18191a;
+  color: #fff;
+  border-radius: 8px;
 }
 
-button.mat-raised-button {
-    background-color: #3f51b5; /* Cor de fundo do botão */
-    color: white; /* Cor do texto do botão */
-    transition: background-color 0.3s; /* Transição suave para a cor de fundo */
+.mat-input-element, .mat-form-field-label {
+  color: #fff !important;
 }
 
-button.mat-raised-button:hover {
-    background-color: #303f9f; /* Cor de fundo do botão ao passar o mouse */
+.form-scroll {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.finish {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+button.cancel, button.save {
+  min-width: 130px;
+  height: 50px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+
+button.cancel {
+  background-color: #e53935;
+  color: #fff;
+}
+
+button.cancel:hover {
+  background-color: #c62828;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.5);
+  transform: translateY(-2px);
+}
+
+button.save {
+  background-color: #27ae60;
+  color: #fff;
+}
+
+button.save:hover {
+  background-color: #1e8449;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.5);
+  transform: translateY(-2px);
 }
