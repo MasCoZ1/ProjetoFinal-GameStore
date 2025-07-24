@@ -1,24 +1,24 @@
-import { Component, OnInit } from '@angular/core';
-import { Product } from '../product.model';
+import { Component, Input } from '@angular/core';
 import { ProductService } from '../product.service';
+import { Product } from '../product.model';
 
 @Component({
-  selector: 'app-product-read', // Define o seletor do componente
-  templateUrl: './product-read.component.html', // Caminho para o template HTML
-  styleUrls: ['./product-read.component.css'] // Caminho para o arquivo de estilos CSS
+  selector: 'app-product-read',
+  templateUrl: './product-read.component.html',
+  styleUrls: ['./product-read.component.css']
 })
-export class ProductReadComponent implements OnInit {
-  products!: Product[]; // Lista de produtos
-  displayedColumns = ['proId', 'proNome', 'proPrecoCusto', 'proPrecoVenda', 'action']; // Colunas exibidas na tabela
+export class ProductReadComponent {
 
-  // Injeta o serviço ProductService no construtor
-  constructor(private productService: ProductService) {}
+  @Input() product: Product[] = [];
+  displayedColumns = ['proNome', 'proPrecoCusto','proPrecoVenda', 'proQuantidadeEstoque', 'proCategoria', 'proUnidadeMedida', 'proCodigoBarras', 'proMarca', 'proAtivo', 'forId', 'actions'];
 
-  // Método executado ao inicializar o componente
+  constructor(private productService: ProductService) { }
+  
   ngOnInit(): void {
     this.productService.read().subscribe(products => {
-      this.products = products; // Atribui os dados recebidos à lista de produtos
-      console.log(products); // Exibe os dados no console para depuração
+      this.product = products;
+      console.log(products);
     });
   }
+
 }

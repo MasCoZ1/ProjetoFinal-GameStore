@@ -14,25 +14,25 @@ export class ClienteDeleteComponent {
   cliente!: Cliente;
 
   constructor(
-    private ClienteService: ClienteService,
+    private clienteService: ClienteService,
     private router: Router,
     private route: ActivatedRoute) { }
 
     ngOnInit(): void {
       const cliId = this.route.snapshot.paramMap.get('cliId');
-      this.ClienteService.readById(cliId!).subscribe(cliente => {
+      this.clienteService.readById(cliId!).subscribe(cliente => {
         this.cliente = cliente;
       });
     }
 
     deleteCliente(): void {
-      this.ClienteService.delete(this.cliente.cliId!).subscribe(() => {
-        this.ClienteService.showMessage('Cliente excluído com sucesso!');
-        this.router.navigate(['/cliente']);
+      this.clienteService.delete(this.cliente.cliId!).subscribe(() => {
+        this.clienteService.showMessage('Cliente excluído com sucesso!');
+        this.router.navigate(['/clientes']);
       });
     }
 
     cancel(): void {
-      this.router.navigate(['/cliente']);
+      this.router.navigate(['/clientes']);
     }
 }

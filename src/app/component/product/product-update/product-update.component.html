@@ -1,61 +1,112 @@
-<mat-card>
-    <mat-card-title>Atualizar Produto</mat-card-title>
-    <div class="scrollable-form">
-      <form>
-        <mat-form-field>
-            <input matInput placeholder="Nome" [(ngModel)]="product.proNome" name="proNome">
-        </mat-form-field>
-        <mat-form-field>
-            <textarea matInput placeholder="Descrição" [(ngModel)]="product.proDescricao" name="proDescricao"></textarea>
-        </mat-form-field>
-        <mat-form-field>
-            <input matInput type="number" placeholder="Preço de custo (R$)" [(ngModel)]="product.proPrecoCusto" name="proPrecoCusto" step="0.01" min="0">
-        </mat-form-field>
-        <mat-form-field>
-            <input matInput type="number" placeholder="Preço de venda (R$)" [(ngModel)]="product.proPrecoVenda" name="proPrecoVenda" step="0.01" min="0">
-        </mat-form-field>
-        <mat-form-field>
-            <input matInput type="number" placeholder="Quantidade em estoque" [(ngModel)]="product.proQuantidadeEstoque" name="proQuantidadeEstoque" min="0">
-        </mat-form-field>
-        <mat-form-field>
-            <input matInput placeholder="Categoria" [(ngModel)]="product.proCategoria" name="proCategoria">
-        </mat-form-field>
-        <mat-form-field>
-            <input matInput placeholder="Código de barras" [(ngModel)]="product.proCodigoBarras" name="proCodigoBarras">
-        </mat-form-field>
-        <mat-form-field>
-            <input matInput placeholder="Marca" [(ngModel)]="product.proMarca" name="proMarca">
-        </mat-form-field>
-        <mat-form-field>
-            <input matInput placeholder="Unidade de medida" [(ngModel)]="product.proUnidadeMedida" name="proUnidadeMedida">
-        </mat-form-field>
-        <mat-form-field>
-            <mat-label>Produto Ativo?</mat-label>
-            <mat-select [(ngModel)]="product.proAtivo" name="proAtivo">
-              <mat-option [value]="true">Sim</mat-option>
-              <mat-option [value]="false">Não</mat-option>
-            </mat-select>
-          </mat-form-field>
-     
-          <mat-form-field>
-            <input matInput [matDatepicker]="picker1" placeholder="Data de Cadastro" [(ngModel)]="product.proDataCadastro" name="proDataCadastro">
-            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-            <mat-datepicker #picker1></mat-datepicker>
-          </mat-form-field>
-     
-          <mat-form-field>
-            <input matInput [matDatepicker]="picker2" placeholder="Data de Atualização" [(ngModel)]="product.proDataAtualizacao" name="proDataAtualizacao">
-            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-            <mat-datepicker #picker2></mat-datepicker>
-          </mat-form-field>
-    <button mat-raised-button (click)="updateProduct()" color="primary">
-        Atulizar
-    </button>
-   
-    <button mat-raised-button (click)="cancel()">
-        Cancelar
-    </button>    
-      </form> 
-    </div>
-  </mat-card>
-  
+<div class="container">
+    <mat-card class="quadro">
+        <!-- conteudo-->
+        <mat-card class="form-card">
+            <mat-card-title>Atualizar Produto</mat-card-title>
+            <div class="form-scroll">
+                <form>
+                    <mat-form-field>
+                        <mat-label>Produto</mat-label>
+                        <input matInput placeholder="Nome" name="proNome" required [(ngModel)]="product.proNome">
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Descrição</mat-label>
+                        <textarea matInput placeholder="Descrição" name="proDescricao" required  [(ngModel)]="product.proDescricao"></textarea>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Preço de Custo</mat-label>
+                        <input matInput type="number" placeholder="Preço de custo (R$)" name="proPrecoCusto" step="0.01" min="0" required  [(ngModel)]="product.proPrecoCusto" >
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Preço de Venda</mat-label>
+                        <input matInput type="number" placeholder="Preço de venda (R$)" name="proPrecoVenda" step="0.01" min="0" required  [(ngModel)]="product.proPrecoVenda" >
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Quantidade em Estoque</mat-label>
+                        <input matInput type="number" placeholder="Quantidade em estoque" name="proQuantidadeEstoque" min="0" required  [(ngModel)]="product.proQuantidadeEstoque" >
+                    </mat-form-field>
+                    <!--categoria-->
+                    <mat-form-field class="full-width custom-select">
+                        <mat-label>Categoria</mat-label>
+                        <mat-select name="proCategoria" required  [(ngModel)]="product.proCategoria" >
+                            
+                            <mat-option value="Amortecedor Dianteiro">
+                            <img src="assets/images/amortecedor.png" alt="amortecedor" width="20px" style="margin-right: 8px;">
+                            Amortecedor Dianteiro MecanicaExpress
+                        </mat-option>
+                        <mat-option value="Amortecedor Traseiro">
+                            <img src="assets/images/amortecedor.png" alt="amortecedor" width="20px" style="margin-right: 8px">
+                            Amortecedor Traseiro MecanicaExpress
+                        </mat-option>
+                        <mat-option value="Radiador">
+                            <img src="assets/images/radiador.png" alt="radiador" width="20px" style="margin-right: 8px;">
+                            Radiador MecanicaExpress
+                        </mat-option>
+                        <mat-option value="Disco de Freio">
+                            <img src="assets/images/freio.png" alt="disco de freio" width="20px" style="margin-right: 8px;">
+                            Disco de Freio MecanicaExpress
+                        </mat-option>
+                        <mat-option value="Óleo Motor">
+                            <img src="assets/images/oleo.png" alt="oleo motor" width="20px" style="margin-right: 8px;">
+                            Óleo de Motor MecanicaExpress
+                        </mat-option>
+
+                        </mat-select>
+                    </mat-form-field>
+                    <!--Código de barras-->
+                    <mat-form-field>
+                        <mat-label>Código de Barras</mat-label>
+                        <input matInput placeholder="Código de barras" name="proCodigoBarras" required  [(ngModel)]="product.proCodigoBarras" >
+                    </mat-form-field>
+                    <!-- Marca -->
+                    <mat-form-field class="full-width custom-select">
+                        <mat-label>Marca</mat-label>
+                        <mat-select name="proMarca" required  [(ngModel)]="product.proMarca" >
+
+                        <mat-option value="MecanicaExpress">
+                            <img src="assets/images/logo.svg" width="20px" style="margin-right: 8px;" class="option-img" />
+                            MecanicaExpress
+                        </mat-option>
+
+                        </mat-select>
+                    </mat-form-field>
+                    <!--unidade de medida-->
+                    <mat-form-field>
+                        <mat-label>Unidade de Medida</mat-label>
+                        <input matInput placeholder="Unidade de medida" name="proUnidadeMedida" required  [(ngModel)]="product.proUnidadeMedida" >
+                    </mat-form-field>
+                    <!--Produto ativo-->
+                    <mat-form-field>
+                        <mat-label>Produto Ativo?</mat-label>
+                        <mat-select name="proAtivo" required  [(ngModel)]="product.proAtivo" >
+                            <mat-option value="Ativo">Ativo</mat-option>
+                            <mat-option value="Inativo">Inativo</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <!--Datas-->
+                    <mat-form-field>
+                        <mat-label>Data de Cadastro</mat-label>
+                        <input matInput [matDatepicker]="picker1" placeholder="Data de Cadastro" name="proDataCadastro" required  [(ngModel)]="product.proDataCadastro" >
+                        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                        <mat-datepicker #picker1></mat-datepicker>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Data de Atualização</mat-label>
+                        <input matInput [matDatepicker]="picker2" placeholder="Data de Atualização" name="proDataAtualizacao" required  [(ngModel)]="product.proDataAtualizacao" >
+                        <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                        <mat-datepicker #picker2></mat-datepicker>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Fornecedor</mat-label>
+                        <input matInput placeholder="Fornecedor" name="fornecedor" required  [(ngModel)]="product.forId" >
+                    </mat-form-field>
+                </form>
+
+                <div class="finish">
+                    <button (click)="cancel()" class="cancel">CANCELAR</button>
+                    <button (click)="updateProduct()" class="save">ATUALIZAR</button>
+                </div>
+            </div>
+        </mat-card>
+    </mat-card>
+</div>

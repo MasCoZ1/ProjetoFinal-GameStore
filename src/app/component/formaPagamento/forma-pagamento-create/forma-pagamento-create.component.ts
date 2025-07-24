@@ -10,13 +10,11 @@ import { Router } from '@angular/router';
 })
 export class FormaPagamentoCreateComponent implements OnInit {
 
-  // ✅ Todos os campos obrigatórios estão incluídos conforme a interface
   formaPagamento: FormaPagamento = {
     fpgDescricao: '',
     fpgTipo: '',
-    fpgAtivo: true,
     fpgPermiteParcelamento: false,
-    fpgNumeroMaxParcelas: 1,
+    fpgNumMaxParcelas: 1,
     fpgTaxaAdicional: 0
   };
 

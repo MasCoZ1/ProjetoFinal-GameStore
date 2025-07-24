@@ -19,9 +19,10 @@ export class FornecedorCreateComponent implements OnInit {
     endCep: '',
     endCidade: '',
     endEstado: '',
-    conCelular: '',
     conTelefoneComercial: '',
-    conEmail: ''
+    conEmail: '',
+    conCelular: ''
+
   };
 
   constructor(

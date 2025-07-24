@@ -26,11 +26,11 @@ export class ClienteUpdateComponent implements OnInit {
   updateClient(): void {
     this.clientService.update(this.cliente).subscribe(() => {
       this.clientService.showMessage('Cliente atualizado com sucesso!');
-      this.router.navigate(['/clients']);
+      this.router.navigate(['/clientes']);
     });
   }
 
   cancel(): void {
-    this.router.navigate(['/clients']);
+    this.router.navigate(['/clientes']);
   }
 }

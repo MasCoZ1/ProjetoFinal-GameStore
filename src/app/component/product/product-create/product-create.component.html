@@ -1,73 +1,180 @@
-<!-- product-create.component.html -->
-<mat-card>
-  <mat-card-title>Novo Produto</mat-card-title>
-  <div class="scrollable-form">
-    <form>
-      <mat-form-field>
-        <input matInput placeholder="Nome" [(ngModel)]="product.proNome" name="proNome">
-      </mat-form-field>
-      <mat-form-field>
-        <textarea matInput placeholder="Descrição" [(ngModel)]="product.proDescricao" name="proDescricao"></textarea>
-      </mat-form-field>
-      <mat-form-field>
-        <input matInput type="number" placeholder="Preço de custo (R$)" [(ngModel)]="product.proPrecoCusto" name="proPrecoCusto" step="0.01" min="0">
-      </mat-form-field>
-      <mat-form-field>
-        <input matInput type="number" placeholder="Preço de venda (R$)" [(ngModel)]="product.proPrecoVenda" name="proPrecoVenda" step="0.01" min="0">
-      </mat-form-field>
-      <mat-form-field>
-        <input matInput type="number" placeholder="Quantidade em estoque" [(ngModel)]="product.proQuantidadeEstoque" name="proQuantidadeEstoque" min="0">
-      </mat-form-field>
-      <mat-form-field>
-        <input matInput placeholder="Categoria" [(ngModel)]="product.proCategoria" name="proCategoria">
-      </mat-form-field>
-      <mat-form-field>
-        <input matInput placeholder="Código de barras" [(ngModel)]="product.proCodigoBarras" name="proCodigoBarras">
-      </mat-form-field>
-      <mat-form-field>
-        <input matInput placeholder="Marca" [(ngModel)]="product.proMarca" name="proMarca">
-      </mat-form-field>
-      <mat-form-field>
-        <input matInput placeholder="Unidade de medida" [(ngModel)]="product.proUnidadeMedida" name="proUnidadeMedida">
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>Produto Ativo?</mat-label>
-        <mat-select [(ngModel)]="product.proAtivo" name="proAtivo">
-          <mat-option [value]="true">Sim</mat-option>
-          <mat-option [value]="false">Não</mat-option>
-        </mat-select>
-      </mat-form-field>
+<div class="container">
+  <mat-card class="produto-card">
+    <mat-card-title>Cadastro de Produto</mat-card-title>
+    <div class="form-scroll">
+      <form>
+        <!-- Nome do Produto -->
+        <mat-form-field>
+          <mat-label>Produto</mat-label>
+          <input matInput placeholder="Nome" name="proNome" required [(ngModel)]="product.proNome">
+        </mat-form-field>
 
-      <mat-form-field>
-        <input matInput [matDatepicker]="picker1" placeholder="Data de Cadastro" [(ngModel)]="product.proDataCadastro" name="proDataCadastro">
-        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-        <mat-datepicker #picker1></mat-datepicker>
-      </mat-form-field>
+        <!-- Descrição -->
+        <mat-form-field class="full-width">
+          <mat-label>Descrição</mat-label>
+          <textarea matInput placeholder="Descrição" name="proDescricao" required [(ngModel)]="product.proDescricao"></textarea>
+        </mat-form-field>
 
-      <mat-form-field>
-        <input matInput [matDatepicker]="picker2" placeholder="Data de Atualização" [(ngModel)]="product.proDataAtualizacao" name="proDataAtualizacao">
-        <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-        <mat-datepicker #picker2></mat-datepicker>
-      </mat-form-field>
+        <!-- Preço de Custo -->
+        <mat-form-field>
+          <mat-label>Preço de Custo</mat-label>
+          <input matInput type="number" placeholder="Preço de custo (R$)" name="proPrecoCusto" step="0.01" min="0" required [(ngModel)]="product.proPrecoCusto">
+        </mat-form-field>
 
-      <!-- Campo para upload da imagem -->
-      <div>
-        <label for="imagem">Imagem do Produto:</label>
-        <input type="file" id="imagem" (change)="onFileSelected($event)">
+        <!-- Preço de Venda -->
+        <mat-form-field>
+          <mat-label>Preço de Venda</mat-label>
+          <input matInput type="number" placeholder="Preço de venda (R$)" name="proPrecoVenda" step="0.01" min="0" required [(ngModel)]="product.proPrecoVenda">
+        </mat-form-field>
+
+        <!-- Quantidade em Estoque -->
+        <mat-form-field>
+          <mat-label>Quantidade em Estoque</mat-label>
+          <input matInput type="number" placeholder="Quantidade em estoque" name="proQuantidadeEstoque" min="0" required [(ngModel)]="product.proQuantidadeEstoque">
+        </mat-form-field>
+
+        <!-- Categoria -->
+        <!-- Categoria -->
+<mat-form-field class="full-width custom-select">
+  <mat-label>Categoria</mat-label>
+  <mat-select name="proCategoria" required [(ngModel)]="product.proCategoria">
+    <mat-option value="Teclado Gamer">
+      <img src="assets/images/teclado.png" alt="teclado gamer" width="20px" class="option-img">
+      Teclado Gamer
+    </mat-option>
+    <mat-option value="Mouse Gamer">
+      <img src="assets/images/mouse.png" alt="mouse gamer" width="20px" class="option-img">
+      Mouse Gamer
+    </mat-option>
+    <mat-option value="Headset">
+      <img src="assets/images/headset.png" alt="headset" width="20px" class="option-img">
+      Headset
+    </mat-option>
+    <mat-option value="Placa de Vídeo">
+      <img src="assets/images/gpu.png" alt="placa de vídeo" width="20px" class="option-img">
+      Placa de Vídeo
+    </mat-option>
+    <mat-option value="Processador">
+      <img src="assets/images/cpu.png" alt="processador" width="20px" class="option-img">
+      Processador
+    </mat-option>
+    <mat-option value="Console">
+      <img src="assets/images/console.png" alt="console" width="20px" class="option-img">
+      Console
+    </mat-option>
+    <mat-option value="Controle">
+      <img src="assets/images/controle.png" alt="controle" width="20px" class="option-img">
+      Controle
+    </mat-option>
+    <mat-option value="Webcam">
+      <img src="assets/images/webcam.png" alt="webcam" width="20px" class="option-img">
+      Webcam
+    </mat-option>
+    <mat-option value="Cadeira Gamer">
+      <img src="assets/images/cadeira.png" alt="cadeira gamer" width="20px" class="option-img">
+      Cadeira Gamer
+    </mat-option>
+    <mat-option value="Microfone">
+      <img src="assets/images/microfone.png" alt="microfone" width="20px" class="option-img">
+      Microfone para Streaming
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+        <!-- Código de Barras -->
+        <mat-form-field>
+          <mat-label>Código de Barras</mat-label>
+          <input matInput placeholder="Código de barras" name="proCodigoBarras" required [(ngModel)]="product.proCodigoBarras">
+        </mat-form-field>
+
+        <!-- Marca -->
+<mat-form-field class="full-width custom-select">
+  <mat-label>Marca</mat-label>
+  <mat-select name="proMarca" required [(ngModel)]="product.proMarca">
+    
+    <mat-option value="NVIDIA">
+      <img src="assets/images/nvidia.png" width="20px" style="margin-right: 8px;" />
+      NVIDIA
+    </mat-option>
+
+    <mat-option value="AMD">
+      <img src="assets/images/amd.png" width="20px" style="margin-right: 8px;" />
+      AMD Radeon
+    </mat-option>
+
+    <mat-option value="ASUS">
+      <img src="assets/images/asus.png" width="20px" style="margin-right: 8px;" />
+      ASUS ROG
+    </mat-option>
+
+    <mat-option value="Gigabyte">
+      <img src="assets/images/gigabyte.png" width="20px" style="margin-right: 8px;" />
+      Gigabyte
+    </mat-option>
+
+    <mat-option value="MSI">
+      <img src="assets/images/msi.png" width="20px" style="margin-right: 8px;" />
+      MSI
+    </mat-option>
+
+    <mat-option value="Zotac">
+      <img src="assets/images/zotac.png" width="20px" style="margin-right: 8px;" />
+      Zotac
+    </mat-option>
+
+    <mat-option value="EVGA">
+      <img src="assets/images/evga.png" width="20px" style="margin-right: 8px;" />
+      EVGA
+    </mat-option>
+
+  </mat-select>
+</mat-form-field>
+
+
+        <!-- Unidade de Medida -->
+        <mat-form-field>
+          <mat-label>Unidade de Medida</mat-label>
+          <input matInput placeholder="Unidade de medida" name="proUnidadeMedida" required [(ngModel)]="product.proUnidadeMedida">
+        </mat-form-field>
+
+        <!-- Produto Ativo -->
+        <mat-form-field>
+          <mat-label>Produto Ativo?</mat-label>
+          <mat-select name="proAtivo" required [(ngModel)]="product.proAtivo">
+            <mat-option value="Ativo">Ativo</mat-option>
+            <mat-option value="Inativo">Inativo</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Data de Cadastro -->
+        <mat-form-field>
+          <mat-label>Data de Cadastro</mat-label>
+          <input matInput [matDatepicker]="picker1" placeholder="Data de Cadastro" name="proDataCadastro" required [(ngModel)]="product.proDataCadastro">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Data de Atualização -->
+        <mat-form-field>
+          <mat-label>Data de Atualização</mat-label>
+          <input matInput [matDatepicker]="picker2" placeholder="Data de Atualização" name="proDataAtualizacao" required [(ngModel)]="product.proDataAtualizacao">
+          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+          <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Fornecedor -->
+        <mat-form-field class="full-width">
+          <mat-label>Fornecedor</mat-label>
+          <input matInput placeholder="Fornecedor" name="fornecedor" required [(ngModel)]="product.forId">
+        </mat-form-field>
+      </form>
+
+      <!-- Botões -->
+      <div class="finish">
+        <button (click)="cancel()" class="cancel">CANCELAR</button>
+        <button (click)="createProduct()" class="save">CRIAR</button>
       </div>
-
-      <!-- Exibição da imagem (opcional) -->
-      <div *ngIf="product.proImagem">
-        <img [src]="product.proImagem" alt="Imagem do Produto" style="max-width: 200px; max-height: 200px;">
-      </div>
-
-      <button mat-raised-button (click)="createProduct()" color="primary">
-        Salvar
-      </button>
-
-      <button mat-raised-button (click)="cancel()">
-        Cancelar
-      </button>
-    </form>
-  </div>
-</mat-card>
+    </div>
+  </mat-card>
+</div>
