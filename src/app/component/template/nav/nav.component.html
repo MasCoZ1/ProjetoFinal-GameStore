@@ -1,54 +1,35 @@
-<mat-sidenav-container class="container" autosize>
-    <!-- Barra lateral fixa com links de navegação -->
-    <mat-sidenav class="sidenav" mode="side" opened fixedInViewport="true" fixedTopGap="64">
-        <mat-nav-list class="nav-list">
-            <!-- Link para a página inicial -->
-            <a mat-list-item routerLink="/">
-                <span>
-                    <i class="material-icons">home</i>
-                    Início
-                </span>
-            </a>
-            <!-- Link para a página de produtos -->
-            <a mat-list-item routerLink="/products">
-                <span>
-                    <i class="material-icons">storefront</i>
-                    Produtos
-                </span>
-            </a>
-            <!-- Link para a página de cliente -->
-            <a mat-list-item routerLink="/clientes">
-                <span>
-                    <i class="material-icons">person</i> 
-                    Cliente
-                </span>
-            </a>
-            <!-- Link para a página de fornecedor -->
-            <a mat-list-item routerLink="/fornecedor">
-                <span>
-                    <i class="material-icons">business</i> 
-                    Fornecedor
-                </span>
-            </a>
-            
-            <!-- Link para a página de pagamentos -->
-            <a mat-list-item routerLink="/formaPagamento">
-                <span>
-                    <i class="material-icons">payments</i> 
-                    Pagamentos
-                </span>
-            </a>
-            <a mat-list-item routerLink="/contato">
-                <span>
-                    <i class="material-icons">contacts</i> 
-                    Contato
-                </span>    
-            </a>
-    
-        </mat-nav-list>
-    </mat-sidenav>
-    <!-- Conteúdo principal da página -->
-    <mat-sidenav-content class="content">
-        <router-outlet></router-outlet>
-    </mat-sidenav-content>
+<mat-sidenav-container class="container">
+  <!-- Barra lateral fixa com links de navegação -->
+  <mat-sidenav class="sidenav" mode="side" opened fixedInViewport="true" fixedTopGap="64">
+    <mat-nav-list class="nav-list">
+      <a mat-list-item routerLink="/">
+        <i class="material-icons icon">home</i>
+        <span class="label">Início</span>
+      </a>
+      <a mat-list-item routerLink="/products">
+        <i class="material-icons icon">storefront</i>
+        <span class="label">Produtos</span>
+      </a>
+      <a mat-list-item routerLink="/clientes">
+        <i class="material-icons icon">person</i>
+        <span class="label">Cliente</span>
+      </a>
+      <a mat-list-item routerLink="/fornecedor">
+        <i class="material-icons icon">business</i>
+        <span class="label">Fornecedor</span>
+      </a>
+      <a mat-list-item routerLink="/formaPagamento">
+        <i class="material-icons icon">payments</i>
+        <span class="label">Pagamentos</span>
+      </a>
+      <a mat-list-item routerLink="/venda">
+        <i class="material-icons icon">payments</i>
+        <span class="label">Vendas</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <!-- Conteúdo principal da página -->
+  <mat-sidenav-content class="content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
 </mat-sidenav-container>

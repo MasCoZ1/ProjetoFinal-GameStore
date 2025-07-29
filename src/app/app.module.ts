@@ -24,6 +24,7 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 
 
 
+
 // Root
 import { AppComponent } from './app.component';
 
@@ -63,6 +64,9 @@ import { FormaPagamentoReadComponent } from './component/formaPagamento/forma-pa
 import { FormaPagamentoCreateComponent } from './component/formaPagamento/forma-pagamento-create/forma-pagamento-create.component';
 import { FormaPagamentoUpdateComponent } from './component/formaPagamento/forma-pagamento-update/forma-pagamento-update.component';
 import { FormaPagamentoDeleteComponent } from './component/formaPagamento/forma-pagamento-delete/forma-pagamento-delete.component';
+
+// Venda Components
+
 
 // Contato Components
 import { ContatoReadComponent } from './component/contato/contato-read/contato-read.component';

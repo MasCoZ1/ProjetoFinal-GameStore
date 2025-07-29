@@ -9,7 +9,7 @@ import Chart from 'chart.js/auto';
 export class HomeComponent implements AfterViewInit {
 
   myChart: any;
-  estoque1: number = 100; // 🔹 Variável do estoque que será exibida no HTML
+  estoque1: number = 60; // 🔹 Variável do estoque que será exibida no HTML
 
   ngAfterViewInit(): void {
     const canvas = document.getElementById('deviceChart') as HTMLCanvasElement;

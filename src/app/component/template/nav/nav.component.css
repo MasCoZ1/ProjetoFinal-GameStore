@@ -1,17 +1,17 @@
-/* Sidebar compacta por padrão */
+/* Container principal */
+.container {
+  height: 100vh;
+  display: flex; /* Garante que o sidenav e o conteúdo principal fiquem lado a lado */
+}
+
+/* Sidenav compacta por padrão */
 .sidenav {
-  position: fixed !important;
-  top: 64px;
-  left: 0;
-  height: calc(100vh - 64px);
   width: 60px;
   background-color: #222222;
   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
-  z-index: 1000;
   transition: width 0.3s ease;
   overflow-x: hidden;
-  /* Remova o border-top-right-radius */
-border-bottom-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 /* Expande ao passar o mouse */
@@ -19,40 +19,44 @@ border-bottom-right-radius: 0;
   width: 200px;
 }
 
-/* Lista de navegação */
+/* Links de navegação */
 .nav-list a {
-  color: #fff;
-  font-weight: 500;
-  border-radius: 8px;
-  padding: 10px 12px;
   display: flex;
   align-items: center;
-  transition: background 0.2s, color 0.2s;
-  text-decoration: none;
+  gap: 16px;
+  padding: 10px 12px;
   margin-bottom: 8px;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
   white-space: nowrap;
 }
 
 /* Ícones */
 .material-icons {
-  margin-right: 0;
-  font-size: 22px;
   color: #b0b3b8;
+  font-size: 22px;
+  margin-right: 0;
   transition: color 0.2s, margin 0.3s;
 }
 
-/* Esconde o texto quando compacta */
-.sidenav .nav-list span {
-  color: #fff !important;
-  transition: color 0.2s;
-  
+/* Oculta texto por padrão */
+.nav-list span {
+  opacity: 0;
+  color: #fff;
+  transition: opacity 0.2s ease;
 }
 
+/* Mostra texto ao expandir */
+.sidenav:hover .nav-list span {
+  opacity: 1;
+}
 
-/* Exibe o texto e afasta ícone quando expandida */
+/* Ajusta ícone ao expandir */
 .sidenav:hover .material-icons {
   margin-right: 12px;
-
 }
 
 /* Hover e ativo */
@@ -68,12 +72,14 @@ border-bottom-right-radius: 0;
 
 /* Conteúdo principal */
 mat-sidenav-content {
-  height: calc(100vh - 60px); /* se 64px for a altura da topbar */
+  height: calc(100vh - 64px);
   padding: 24px;
   background-color: #1e1e1e;
-  
+  color: #fff;
+  flex-grow: 1; /* Permite que o conteúdo principal ocupe o espaço restante */
 }
 
+/* Corpo da página */
 html, body {
   margin: 0;
   padding: 0;
@@ -81,10 +87,3 @@ html, body {
   background-color: #1e1e1e;
   overflow-x: hidden;
 }
-
-
-
-
-
-
-
