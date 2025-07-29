@@ -1,5 +1,7 @@
 import { Component, AfterViewInit } from '@angular/core';
 import Chart from 'chart.js/auto';
+import { ProductService } from 'src/app/component/product/product.service'; 
+import { Product } from 'src/app/component/product/product.model';
 
 @Component({
   selector: 'app-home',
@@ -9,9 +11,21 @@ import Chart from 'chart.js/auto';
 export class HomeComponent implements AfterViewInit {
 
   myChart: any;
-  estoque1: number = 60; // 🔹 Variável do estoque que será exibida no HTML
+  estoque1: number = 0; // Valor inicial
+  produtos: Product[] = [];
+
+  constructor(private productService: ProductService) {}
 
   ngAfterViewInit(): void {
+    this.initChart();
+
+    this.productService.read().subscribe((produtos) => {
+      this.produtos = produtos;
+      this.estoque1 = produtos.length; // 🔹 Aqui está a contagem real
+    });
+  }
+
+  initChart(): void {
     const canvas = document.getElementById('deviceChart') as HTMLCanvasElement;
     const ctx = canvas.getContext('2d');
 
@@ -42,8 +56,6 @@ export class HomeComponent implements AfterViewInit {
     };
 
     this.myChart = new Chart(ctx!, config);
-
-    this.updateChart(this.estoque1, 48, 27); // Usa a variável estoque1
   }
 
   updateChart(estoque: number, lucro: number, gasto: number): void {
@@ -71,6 +83,8 @@ export class HomeComponent implements AfterViewInit {
       } else {
         estoqueCard.classList.add('red');
       }
+
+      estoqueCard.innerHTML = `Estoque: ${estoque}`; // Aqui mostra a quantidade de produtos
     }
   }
 }

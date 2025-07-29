@@ -1,39 +1,42 @@
 <div class="dashboard">
   <div class="cards">
-    <div class="info-card one">
-      <h2 class="card-title">Estoque:</h2>
-      <div class="card-content one-content">
-        <p id="estoque1">{{ estoque1 }}</p> <!-- Exibe valor dinâmico -->
+
+    <!-- Estoque -->
+    <div class="info-card one" id="estoque1">
+      <h2 class="card-title">Estoque</h2>
+      <div class="card-content">
+        <p>{{ estoque1 }}</p>
       </div>
     </div>
-    
 
-
+    <!-- Lucro -->
     <div class="info-card two">
-      <h2 class="card-title">Lucro:</h2>
+      <h2 class="card-title">Lucro</h2>
       <div class="card-content">
-        <p id="mobileVal">64%</p>
+        <p id="lucroVal">--%</p>
       </div>
     </div>
 
+    <!-- Gasto -->
     <div class="info-card three">
-      <h2 class="card-title">Gasto:</h2>
+      <h2 class="card-title">Gasto</h2>
       <div class="card-content">
-        <p id="tabletVal">36%</p>
+        <p id="gastoVal">--%</p>
       </div>
     </div>
+
   </div>
 
-   <div class="grafico-container">
-    <h3>Vendas </h3>
+  <!-- Gráfico -->
+  <div class="grafico-container">
+    <h3>Vendas</h3>
     <div class="chart-wrapper">
       <canvas id="deviceChart"></canvas>
       <div class="center-text" id="centerText">--%</div>
     </div>
-    <ul>
+    <ul class="chart-legend">
       <li>Lucro <span id="lucroVal">--%</span></li>
       <li>Gasto <span id="gastoVal">--%</span></li>
     </ul>
   </div>
 </div>
-
