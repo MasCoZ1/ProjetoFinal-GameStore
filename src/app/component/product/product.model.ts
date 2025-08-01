@@ -1,6 +1,5 @@
-// product.model.ts
 export interface Product {
-proId?: number; 
+  proId?: number; 
   proNome: string;
   proDescricao: string;
   proPrecoCusto: number;       

@@ -1,0 +1,156 @@
+/* Container principal (tipo card) */
+.mat-elevation-z4 {
+    background: #2c3e50; /* Gradiente definido no :root */
+    border-radius: 16px;
+    margin: 30px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+  }
+  
+  /* Tabela */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color:  #34495e;
+    color: var(--text-primary);
+  }
+  
+  /* Cabeçalho */
+  th {
+    background-color: #1f1f1f;
+    color: #ffffff;
+    padding: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border-base);
+  }
+  
+  /* Células */
+  td {
+    padding: 14px 16px;
+    color: #dcdcdc;
+    border-bottom: 1px solid #ffffff;
+  }
+  
+  /* Hover nas linhas */
+  tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  
+  /* Scroll customizado */
+  .scrollable-form {
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: auto;
+  }
+  
+  .scrollable-form::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .scrollable-form::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 10px;
+  }
+  
+  .scrollable-form::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #00e676, #ff5252);
+    border-radius: 10px;
+    box-shadow: 0 0 6px #00e676, 0 0 12px #ff5252;
+  }
+  
+  .scrollable-form::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #00b358, #cc0000);
+    box-shadow: 0 0 8px #00b358, 0 0 14px #cc0000;
+  }
+  
+  .scrollable-form {
+    scrollbar-width: thin;
+    scrollbar-color: #5e5e5f #ffffff;
+  }
+  /* Ícones */
+.edit > i,
+.delete > i {
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Editar (amarelo) */
+.edit > i {
+  color: #ffeb3b; /* Amarelo */
+  text-shadow: 0 0 6px #ffeb3b, 0 0 12px #ffeb3b;
+}
+
+/* Deletar (vermelho) */
+.delete > i {
+  color: #ff5252; /* Vermelho */
+  text-shadow: 0 0 6px #ff5252, 0 0 12px #ff5252;
+}
+
+/* Hover nos ícones */
+.edit > i:hover,
+.delete > i:hover {
+  transform: scale(1.2);
+  opacity: 0.9;
+  
+}
+
+.filter-field{
+  width: 100%;
+  margin-bottom: 16px;
+  --mat-mdc-form-field-background-color: white;
+
+}
+.filter-field .mdc-text-field {
+  background-color: white;
+  color: black;
+  border-radius: 8px;
+}
+
+/* Borda quando focado */
+.filter-field .mdc-notched-outline__notch {
+  border-color: #1976d2; /* azul do Angular Material */
+}
+
+/* Input em si */
+.filter-field input {
+  color: black;
+}
+
+/* Ícone do botão de limpar */
+.filter-field button mat-icon {
+  color: #555;
+}
+.search-bar {
+  background: white;
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+
+:host ::ng-deep .filter-field .mdc-text-field {
+  background-color: white !important;
+  color: black !important;
+}
+
+:host ::ng-deep .filter-field .mdc-floating-label {
+  color: #444 !important;
+}
+
+:host ::ng-deep .filter-field .mdc-notched-outline {
+  border-color: #888 !important;
+}
+
+
+
+
+
+
+
+
+
+  

@@ -1,1 +1,86 @@
-<p>venda-create works!</p>
+<div class="container">
+  <mat-card class="quadro">
+    <mat-card class="form-card">
+      <mat-card-title>Registrar venda</mat-card-title>
+
+      <div class="form-scroll">
+        <form [formGroup]="vendaForm" (ngSubmit)="onSubmit()" class="form-grid">
+          <div class="form-section">
+            <h3 class="subtittle">Dados</h3>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Código da Venda</mat-label>
+              <mat-icon matPrefix>confirmation_number</mat-icon>
+              <input matInput formControlName="vendaCodigo" readonly>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Data da Venda</mat-label>
+              <mat-icon matPrefix>date_range</mat-icon>
+              <input matInput [matDatepicker]="picker1" formControlName="vendaData" readonly>
+              <mat-datepicker #picker1></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Cliente</mat-label>
+              <mat-icon matPrefix>person</mat-icon>
+              <input matInput type="number" formControlName="cliId" required placeholder="ID do Cliente">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Forma de Pagamento</mat-label>
+              <mat-icon matPrefix>payment</mat-icon>
+              <input matInput type="number" formControlName="fpgId" required placeholder="ID da Forma de Pagamento">
+            </mat-form-field>
+          </div>
+
+          <div class="form-section">
+            <h3 class="subtittle">Produtos</h3>
+            <div formArrayName="compras">
+              <div
+                *ngFor="let compra of compras.controls; let i = index"
+                [formGroupName]="i"
+                class="produto-bloco"
+              >
+                <mat-form-field appearance="outline">
+                  <mat-label>Produto</mat-label>
+                  <mat-select formControlName="proId" (selectionChange)="onProdutoChange(i)" required>
+                    <mat-option value="" disabled>Selecione um produto</mat-option>
+                    <mat-option *ngFor="let p of products" [value]="p.proId">{{ p.proNome }}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Quantidade</mat-label>
+                  <input matInput type="number" formControlName="compraQuantidade" min="1" required>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Preço de Venda</mat-label>
+                  <input matInput type="number" formControlName="compraPrecoVenda" step="0.01" min="0" required>
+                </mat-form-field>
+
+                <div>
+                  <button mat-icon-button color="warn" type="button" (click)="removeCompra(i)" *ngIf="compras.length > 1">
+                    <mat-icon>delete</mat-icon>
+                  </button>                  
+                </div>
+              </div>
+            </div>
+            <button mat-raised-button color="primary" type="button" (click)="addCompra()">
+              Adicionar Produto
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Botões finais -->
+      <div class="finish">
+        <button class="cancel" type="button" routerLink="/vendas">Cancelar</button>
+        <button class="save" color="accent" type="submit" [disabled]="vendaForm.invalid" (click)="onSubmit()">
+          Salvar Venda
+        </button>
+      </div>
+    </mat-card>
+  </mat-card>
+</div>

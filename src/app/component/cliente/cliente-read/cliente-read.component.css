@@ -100,6 +100,51 @@
   
 }
 
+.filter-field{
+  width: 100%;
+  margin-bottom: 16px;
+  --mat-mdc-form-field-background-color: white;
+
+}
+.filter-field .mdc-text-field {
+  background-color: white;
+  color: black;
+  border-radius: 8px;
+}
+
+/* Borda quando focado */
+.filter-field .mdc-notched-outline__notch {
+  border-color: #1976d2; /* azul do Angular Material */
+}
+
+/* Input em si */
+.filter-field input {
+  color: black;
+}
+
+/* Ícone do botão de limpar */
+.filter-field button mat-icon {
+  color: #555;
+}
+.search-bar {
+  background: white;
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+
+:host ::ng-deep .filter-field .mdc-text-field {
+  background-color: white !important;
+  color: black !important;
+}
+
+:host ::ng-deep .filter-field .mdc-floating-label {
+  color: #444 !important;
+}
+
+:host ::ng-deep .filter-field .mdc-notched-outline {
+  border-color: #888 !important;
+}
+
 
 
 

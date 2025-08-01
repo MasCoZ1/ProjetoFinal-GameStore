@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';  // <-- Adicione ReactiveFormsModule aqui
 
 // Routing
 import { AppRoutingModule } from './app-routing.module';
@@ -20,16 +20,14 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
-
-
-
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatButtonModule } from '@angular/material/button';
 
 // Root
 import { AppComponent } from './app.component';
 
 // Template Components
-import { HeaderComponent } from './component/template/header/header.component';
+import { HeaderComponent } from './component/template/header/header.component'; 
 import { NavComponent } from './component/template/nav/nav.component';
 import { FooterComponent } from './component/template/footer/footer.component';
 
@@ -66,13 +64,17 @@ import { FormaPagamentoUpdateComponent } from './component/formaPagamento/forma-
 import { FormaPagamentoDeleteComponent } from './component/formaPagamento/forma-pagamento-delete/forma-pagamento-delete.component';
 
 // Venda Components
-
+import { VendaCreateComponent } from './component/venda/venda-create/venda-create.component';
+import { VendaReadComponent } from './component/venda/venda-read/venda-read.component';
+import { VendaCrudComponent } from './views/venda-crud/venda-crud.component'; 
 
 // Contato Components
 import { ContatoReadComponent } from './component/contato/contato-read/contato-read.component';
 import { ContatoCreateComponent } from './component/contato/contato-create/contato-create.component';
 import { ContatoUpdateComponent } from './component/contato/contato-update/contato-update.component';
 import { ContatoDeleteComponent } from './component/contato/contato-delete/contato-delete.component';
+import { VendaUpdateComponent } from './component/venda/venda-update/venda-update.component';
+import { VendaDeleteComponent } from './component/venda/venda-delete/venda-delete.component';
 
 @NgModule({
   declarations: [
@@ -90,6 +92,11 @@ import { ContatoDeleteComponent } from './component/contato/contato-delete/conta
     FornecedorCrudComponent,
     FormaPagamentoCrudComponent,
     ContatoCrudComponent,
+
+    // Venda
+    VendaCrudComponent,
+    VendaReadComponent,
+    VendaCreateComponent,
 
     // Produto
     ProductReadComponent,
@@ -120,6 +127,8 @@ import { ContatoDeleteComponent } from './component/contato/contato-delete/conta
     ContatoCreateComponent,
     ContatoUpdateComponent,
     ContatoDeleteComponent,
+    VendaUpdateComponent,
+    VendaDeleteComponent,
   ],
   imports: [
     BrowserModule,
@@ -127,6 +136,7 @@ import { ContatoDeleteComponent } from './component/contato/contato-delete/conta
     BrowserAnimationsModule,
     HttpClientModule,
     FormsModule,
+    ReactiveFormsModule,   // <-- Adicionado aqui
 
     // Angular Material
     MatToolbarModule,
@@ -142,6 +152,7 @@ import { ContatoDeleteComponent } from './component/contato/contato-delete/conta
     MatNativeDateModule,
     MatIconModule,
     MatPaginatorModule,
+    MatButtonModule,
   ],
   providers: [],
   bootstrap: [AppComponent]

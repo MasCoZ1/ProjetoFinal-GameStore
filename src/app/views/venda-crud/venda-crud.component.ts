@@ -1,10 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { Venda } from 'src/app/component/venda/venda.model'; 
+import { VendaService } from 'src/app/component/venda/venda.service'; 
 
 @Component({
   selector: 'app-venda-crud',
   templateUrl: './venda-crud.component.html',
   styleUrls: ['./venda-crud.component.css']
 })
-export class VendaCrudComponent {
+export class VendaCrudComponent implements OnInit{
 
+  allvenda: Venda[] = [];
+  searchText: string = '';
+  vendaFilter: Venda[] = [];
+
+  constructor(private router: Router, private vendaService: VendaService) {}
+
+
+
+  navigateToVendaCreate(): void {
+      this.router.navigate(['/vendas/create']);
+    }
+
+    ngOnInit(): void {
+      this.vendaService.read().subscribe((venda: Venda[]) => {
+       this.allvenda = venda;
+     })
+    }
+
+
+    filterVenda(): void {
+      const filter = this.searchText.toLocaleLowerCase();
+      this.vendaFilter = this.allvenda.filter(f => 
+        f.cliId?.toString().includes(filter) ||
+        f.vendaCodigo.toString().includes(filter)
+      );
+    }
+    
 }

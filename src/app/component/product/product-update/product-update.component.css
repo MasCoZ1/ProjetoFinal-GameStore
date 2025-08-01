@@ -1,90 +1,136 @@
-form {
-    display: flex;
-    flex-direction: column;
+/* Estilo principal do container */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  background: linear-gradient(to right, #ffffff, #ffffff);
+  min-height: 100vh;
 }
 
-.container{
-    display: flex;
-}
-
+/* Cartão principal */
 .quadro {
-    width: 100%;
-    height: 84.5dvh;
-    background-color: var(--brand-primary);
-    border-radius: 15px;
-    margin-top: 6px;
-    margin-left: 6px;
-    margin-right: 5px;
-    text-align: center;
-    
+  background: #ffffff0a;
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* Card interno com formulário */
 .form-card {
-    margin: 30px;
-    width: 30%;
-    height: 100%;
-    align-self: center;
-    background-color: var(--background-base);
-    border-radius: 15px;
-    padding: 20px;
-
+  background: transparent;
+  box-shadow: none;
 }
+
+/* Título */
+mat-card-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 24px;
+  text-align: center; /* Alinha o texto no centro */
+}
+
+/* Organização dos campos lado a lado */
+.form-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
 
 mat-form-field {
-    width: 100%;
-    margin-bottom: 10px;
+  flex: 1;
+  height: auto; /* para não forçar altura */
 }
+
+
+mat-form-field input,
+mat-form-field textarea {
+  color: #ffffff;
+}
+
+mat-label,
+mat-icon {
+  color: #cccccc;
+}
+
+/* Select com imagem */
+.custom-select mat-option {
+  display: flex;
+  align-items: center;
+}
+
+.option-img {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
 
 .form-scroll {
     max-height: 650px; /* ou o valor que funcionar melhor para você */
     overflow-y: auto;
     padding-right: 10px; /* espaço para a barra de rolagem */
     padding-top: 30px;
-}
-
-.finish {
+  }
+  
+  .finish {
     align-content: end;
     width: 100%;
     height: 70px;
     align-content: center;
-}
-
-
-.cancel {
+  }
+  
+  .cancel {
     margin: 5px;
-    width: 30%;
-    height: 60px;
+    width: 15%;
+    height: 70px;
     border-radius: 15px;
     font-weight: 600; 
     letter-spacing: 0.5px; 
-    background-color: var(--status-error);
-}
-
-.save {
+    background-color: #e74c3c; /* Vermelho suave */
+    color: white; /* Texto branco */
+    transition: background-color 0.3s; /* Transição suave */
+  }
+  
+  .save {
     margin: 5px;
-    width: 30%;
-    height: 60px;
+    width: 15%;
+    height: 70px;
     border-radius: 15px;
     font-weight: 600; 
     letter-spacing: 0.5px; 
-    background-color: var(--status-success);
-}
-
-.save:hover {
-    background-color: var(--status-success-dark);
+    background-color: #2ecc71; /* Verde suave */
+    color: white; /* Texto branco */
+    transition: background-color 0.3s; /* Transição suave */
+  }
+  
+  .save:hover {
+    background-color: #27ae60; /* Verde mais escuro */
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
     cursor: pointer;
-}
-
-.cancel:hover {
-    background-color: var(--status-error-dark);
+  }
+  
+  .cancel:hover {
+    background-color: #c0392b; /* Vermelho mais escuro */
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
     cursor: pointer;
-}
+  }
 
-mat-card-title {
-    font-size: 30px;
-    font-weight: 600;
+/* Responsividade */
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+  }
+
+  mat-form-field {
+    min-width: 100%;
+  }
 }

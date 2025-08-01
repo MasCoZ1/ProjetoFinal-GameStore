@@ -4,6 +4,11 @@ import { RouterModule, Routes } from '@angular/router';
 // Home
 import { HomeComponent } from './views/home/home.component';
 
+// Venda
+
+import { VendaCrudComponent } from './views/venda-crud/venda-crud.component';
+import { VendaCreateComponent } from './component/venda/venda-create/venda-create.component';
+
 // Cliente
 import { ClienteCrudComponent } from './views/cliente-crud/cliente-crud.component';
 import { ClienteCreateComponent } from './component/cliente/cliente-create/cliente-create.component';
@@ -38,11 +43,18 @@ const routes: Routes = [
   // Home
   { path: '', component: HomeComponent },
 
+  // Venda
+
+  { path: 'vendas', component: VendaCrudComponent },
+  { path: 'vendas/create', component: VendaCreateComponent },
+ 
+
   // Cliente
   { path: 'clientes', component: ClienteCrudComponent },
   { path: 'clientes/create', component: ClienteCreateComponent },
   { path: 'clientes/update/:cliId', component: ClienteUpdateComponent },
   { path: 'clientes/delete/:cliId', component: ClienteDeleteComponent },
+
 
   // Contato
   { path: 'contato', component: ContatoCrudComponent },
