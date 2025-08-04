@@ -73,8 +73,7 @@ import { ContatoReadComponent } from './component/contato/contato-read/contato-r
 import { ContatoCreateComponent } from './component/contato/contato-create/contato-create.component';
 import { ContatoUpdateComponent } from './component/contato/contato-update/contato-update.component';
 import { ContatoDeleteComponent } from './component/contato/contato-delete/contato-delete.component';
-import { VendaUpdateComponent } from './component/venda/venda-update/venda-update.component';
-import { VendaDeleteComponent } from './component/venda/venda-delete/venda-delete.component';
+
 
 @NgModule({
   declarations: [
@@ -127,8 +126,7 @@ import { VendaDeleteComponent } from './component/venda/venda-delete/venda-delet
     ContatoCreateComponent,
     ContatoUpdateComponent,
     ContatoDeleteComponent,
-    VendaUpdateComponent,
-    VendaDeleteComponent,
+   
   ],
   imports: [
     BrowserModule,

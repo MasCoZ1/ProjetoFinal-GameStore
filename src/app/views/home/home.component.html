@@ -11,9 +11,9 @@
 
     <!-- Lucro -->
     <div class="info-card two">
-      <h2 class="card-title">Lucro</h2>
+      <h2 class="card-title">Vendas</h2>
       <div class="card-content">
-        <p id="lucroVal">--%</p>
+        <p>R$ {{ totalLucro }}</p> <!-- Exibindo o total de lucro -->
       </div>
     </div>
 
@@ -21,7 +21,15 @@
     <div class="info-card three">
       <h2 class="card-title">Gasto</h2>
       <div class="card-content">
-        <p id="gastoVal">--%</p>
+        <p>R$ {{ totalGasto }}</p> <!-- Exibindo o total de gasto -->
+      </div>
+    </div>
+
+    <!-- Clientes -->
+   <div class="info-card four" id="clientCount">
+  <h2 class="card-title">Clientes</h2>
+      <div class="card-content">
+        <p>{{ totalClientes }}</p> <!-- Exibindo a contagem de clientes -->
       </div>
     </div>
 
@@ -29,14 +37,14 @@
 
   <!-- Gráfico -->
   <div class="grafico-container">
-    <h3>Vendas</h3>
+    <h3>Lucros</h3>
     <div class="chart-wrapper">
       <canvas id="deviceChart"></canvas>
       <div class="center-text" id="centerText">--%</div>
     </div>
     <ul class="chart-legend">
-      <li>Lucro <span id="lucroVal">--%</span></li>
-      <li>Gasto <span id="gastoVal">--%</span></li>
+      <li>Lucro <span id="lucroVal">R$ {{ totalLucro }}</span></li> <!-- Exibindo o total de lucro -->
+      <li>Gasto <span id="gastoVal">R$ {{ totalGasto }}</span></li> <!-- Exibindo o total de gasto -->
     </ul>
   </div>
 </div>

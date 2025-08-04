@@ -2,15 +2,15 @@
         <mat-card class="quadro">
             <!-- conteudo-->
             <mat-card class="form-card">
-                <mat-card-title>New fornecedor</mat-card-title>
+                <mat-card-title>Novo Fornecedor</mat-card-title>
             <div class="form-scroll">
                 <form class="form-layout">
 
                     <div class="form-section">
                     <!-- Coluna 1 -->
-                     <h3>fornecedor</h3>
+                     <h3>Fornecedor</h3>
                     <mat-form-field>
-                        <mat-label>fornecedor</mat-label>
+                        <mat-label>Fornecedor</mat-label>
                         <input matInput placeholder="Nome Fantasia" name="forNomeFantasia" required [(ngModel)]="fornecedor.forNomeFantasia">
                     </mat-form-field>
                     <mat-form-field>
@@ -25,6 +25,14 @@
                     <div class="form-section">
                     <!-- Coluna 2 -->    
                      <h3>Endereço</h3>
+
+                    <mat-form-field>
+                        <mat-label>CEP</mat-label>
+                        <mat-icon matPrefix>markunread_mailbox</mat-icon>
+                        <input matInput name="endCep" required [(ngModel)]="fornecedor.endCep" (keyup)="findCEP()">
+                    </mat-form-field>
+
+
                     <mat-form-field>
                         <input matInput placeholder="Rua" name="endRua" required [(ngModel)]="fornecedor.endRua">
                     </mat-form-field>
@@ -34,10 +42,6 @@
                     </mat-form-field>
                     <mat-form-field>
                         <input matInput placeholder="Cidade" name="endCidade" required [(ngModel)]="fornecedor.endCidade">
-                    </mat-form-field>
-                    <mat-form-field>
-                        <mat-label>CEP</mat-label>
-                        <input matInput name="endCep" required [(ngModel)]="fornecedor.endCep">
                     </mat-form-field>
                     <mat-form-field>
                         <mat-label>Estado</mat-label>
@@ -67,8 +71,8 @@
                 </form>
             </div>
             <div class="finish">
-                <button (click)="cancel()" class="cancel">CANCEL</button>
-                <button (click)="createFornecedor()" class="save">SAVE</button>
+                <button (click)="cancel()" class="cancel">CANCELAR</button>
+                <button (click)="createFornecedor()" class="save">CRIAR</button>
                 </div>
             </mat-card>
         </mat-card>

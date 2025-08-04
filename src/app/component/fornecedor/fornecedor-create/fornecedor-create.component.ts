@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Fornecedor } from '../fornecedor.model';
 import { Router } from '@angular/router';
 import { FornecedorService } from '../fornecedor.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-fornecedor-create',
@@ -11,35 +12,54 @@ import { FornecedorService } from '../fornecedor.service';
 export class FornecedorCreateComponent implements OnInit {
 
   fornecedor: Fornecedor = {
-    forCnpj: '',
     forNomeFantasia: '',
+    forCnpj: '',
     forRazaoSocial: '',
     endRua: '',
     endNumero: '',
-    endCep: '',
     endCidade: '',
+    endCep: '',
     endEstado: '',
+    conCelular: '',
     conTelefoneComercial: '',
-    conEmail: '',
-    conCelular: ''
-
+    conEmail: ''
   };
 
-  constructor(
-    private fornecedorService: FornecedorService,
-    private router: Router
-  ) {}
+  constructor(private fornecedorService: FornecedorService,
+              private router: Router,
+              private http: HttpClient
+            ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   createFornecedor(): void {
     this.fornecedorService.create(this.fornecedor).subscribe(() => {
       this.fornecedorService.showMessage('Fornecedor criado com sucesso!');
-      this.router.navigate(['/fornecedors']);
+      this.router.navigate(['/fornecedor']);
     });
   }
 
-  cancel(): void {
-    this.router.navigate(['/fornecedors']);
+  findCEP(): void {
+    const cep = this.fornecedor.endCep?.replace(/\D/g, '');
+
+    if (cep && cep.length === 8) {
+      this.http.get<any>(`https://viacep.com.br/ws/${cep}/json/`).subscribe({
+        next: (data) => {
+          if (!data.erro) {
+            this.fornecedor.endRua = data.logradouro;
+            this.fornecedor.endCidade = data.localidade;
+            this.fornecedor.endEstado = data.uf;
+          }
+        },
+        error: () => {
+          console.error('Erro ao buscar o CEP');
+        } 
+      });
+    }
   }
+
+  cancel(): void {
+    this.router.navigate(['/fornecedor']);
+  }
+
 }

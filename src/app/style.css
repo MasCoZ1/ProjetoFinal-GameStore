@@ -1,0 +1,6 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-y: hidden; /* <- remove o scroll vertical */
+  height: 100%; /* garante que o body não expanda além da tela */
+}

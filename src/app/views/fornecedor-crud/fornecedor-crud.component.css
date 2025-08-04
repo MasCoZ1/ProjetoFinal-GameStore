@@ -19,3 +19,18 @@ button:hover {
 button:active {
     transform: scale(0.80); /* Reduz ligeiramente o tamanho do botão */
 }
+.custom-hover {
+  background-color: initial; /* mantém a cor padrão do Angular Material */
+  transition: background-color 0.3s ease;
+}
+
+.custom-hover:hover {
+  background-color: #e0e0e0; /* cor ao passar o mouse */
+}
+.custom-button {
+  background-color: #1243e4; /* sua cor desejada */
+  color: white;
+}
+.custom-button:hover {
+  background-color: #1a3386;
+}

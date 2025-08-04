@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
-import { FornecedorService } from '../fornecedor.service';
-
-import { Fornecedor } from '../fornecedor.model';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FornecedorService } from '../fornecedor.service';
+import { Fornecedor } from '../fornecedor.model';
 
 @Component({
   selector: 'app-fornecedor-delete',
@@ -10,8 +9,9 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./fornecedor-delete.component.css']
 })
 export class FornecedorDeleteComponent {
-  fornecedor!: Fornecedor;
 
+  fornecedor!: Fornecedor;
+  
   constructor(
     private fornecedorService: FornecedorService,
     private router: Router,
@@ -19,21 +19,20 @@ export class FornecedorDeleteComponent {
 
   ngOnInit(): void {
     const forId = this.route.snapshot.paramMap.get('forId');
-    this.fornecedorService.readById(forId!).subscribe(fornecedor =>{
-      this.fornecedor = fornecedor
-    })
-
+    this.fornecedorService.readById(forId!).subscribe(fornecedor => {
+      this.fornecedor = fornecedor;
+    });
   }
 
   deleteFornecedor(): void {
-    this.fornecedorService.delete(this.fornecedor.forId!).subscribe(() =>{
-    this.fornecedorService.showMessage('Fornecedor excluido com sucesso!')  
-    this.router.navigate(['/fornecedor'])
-    })
-
+    this.fornecedorService.delete(this.fornecedor.forId!).subscribe(() => {
+      this.fornecedorService.showMessage('Fornecedor excluído com sucesso!');
+      this.router.navigate(['/fornecedor']);
+    });
   }
 
-  cancel(): void{
-    this.router.navigate(['/fornecedor'])
+  cancel(): void {
+    this.router.navigate(['/fornecedor']);
   }
+
 }
