@@ -1,37 +1,21 @@
-import { Component, Input } from '@angular/core';
-import { VendaService } from '../venda.service';
+import { Component, OnInit } from '@angular/core';
 import { Venda } from '../venda.model';
-import { Router } from '@angular/router';
+import { VendaService } from '../venda.service';
 
 @Component({
   selector: 'app-venda-read',
   templateUrl: './venda-read.component.html',
   styleUrls: ['./venda-read.component.css']
 })
-export class VendaReadComponent {
+export class VendaReadComponent implements OnInit {
+  vendas: Venda[] = [];
+  displayedColumns: string[] = ['vendaId', 'cliId', 'vendaValorTotal', 'produtos'];
 
-  @Input() vendas: Venda[] = [];
-
-
-  constructor(private vendaService: VendaService, private router: Router) {}
+  constructor(private vendaService: VendaService) {}
 
   ngOnInit(): void {
-    this.loadVendas();
-  }
-
-  loadVendas(): void{
-    this.vendaService.read().subscribe({
-      next: (data) => this.vendas = data,
-      error: (err) => {
-        console.error('Erro ao carregar vendas', err);
-        this.vendaService.showMessage('Erro ao carregar vendas');
-      }
+    this.vendaService.read().subscribe(vendas => {
+      this.vendas = vendas;
     });
-}
-
-  onInfoClick(venda: Venda): void {
-    
-    console.log('Informações da venda:', venda);
-    this.vendaService.showMessage(`Venda ${venda.vendaCodigo} clicada.`);
   }
 }

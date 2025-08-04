@@ -68,6 +68,7 @@ import { VendaCreateComponent } from './component/venda/venda-create/venda-creat
 import { VendaReadComponent } from './component/venda/venda-read/venda-read.component';
 import { VendaCrudComponent } from './views/venda-crud/venda-crud.component'; 
 
+
 // Contato Components
 import { ContatoReadComponent } from './component/contato/contato-read/contato-read.component';
 import { ContatoCreateComponent } from './component/contato/contato-create/contato-create.component';
@@ -126,6 +127,7 @@ import { ContatoDeleteComponent } from './component/contato/contato-delete/conta
     ContatoCreateComponent,
     ContatoUpdateComponent,
     ContatoDeleteComponent,
+    
    
   ],
   imports: [
