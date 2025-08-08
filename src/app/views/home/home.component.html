@@ -3,41 +3,43 @@
 
     <!-- Estoque -->
     <div class="info-card one" id="estoque1">
-      <h2 class="card-title">Estoque</h2>
+      <h2 class="card-title">Estoque De Produtos Cadastrados</h2>
       <div class="card-content">
         <p>{{ estoque1 }}</p>
       </div>
     </div>
 
+    <!-- Clientes -->
+   <div class="info-card three" id="clientCount">
+    <h2 class="card-title">Clientes Cadastrados</h2>
+        <div class="card-content">
+          <p>{{ totalClientes }}</p> <!-- Exibindo a contagem de clientes -->
+        </div>
+      </div>
+  
+    </div>
+
     <!-- Lucro -->
     <div class="info-card two">
-      <h2 class="card-title">Vendas</h2>
+      <h2 class="card-title">Entrada</h2>
       <div class="card-content">
-        <p>R$ {{ totalLucro }}</p> <!-- Exibindo o total de lucro -->
+        <p>R$ {{ formatarValor(totalLucro) }}</p> <!-- Exibindo o total de lucro -->
       </div>
     </div>
 
     <!-- Gasto -->
-    <div class="info-card three">
-      <h2 class="card-title">Gasto</h2>
+    <div class="info-card four">
+      <h2 class="card-title">Saida</h2>
       <div class="card-content">
-        <p>R$ {{ totalGasto }}</p> <!-- Exibindo o total de gasto -->
+        <p>R$ {{ formatarValor(totalGasto) }}</p> <!-- Exibindo o total de gasto -->
       </div>
     </div>
 
-    <!-- Clientes -->
-   <div class="info-card four" id="clientCount">
-  <h2 class="card-title">Clientes</h2>
-      <div class="card-content">
-        <p>{{ totalClientes }}</p> <!-- Exibindo a contagem de clientes -->
-      </div>
-    </div>
-
-  </div>
+    
 
   <!-- Gráfico -->
   <div class="grafico-container">
-    <h3>Lucros</h3>
+    <h3>Grafico de Comparação</h3>
     <div class="chart-wrapper">
       <canvas id="deviceChart"></canvas>
       <div class="center-text" id="centerText">--%</div>
